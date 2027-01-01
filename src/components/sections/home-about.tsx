@@ -4,14 +4,12 @@ import aboutImg from "@/assets/about-villa.webp"; // Assuming an image exists, o
 
 export function HomeAbout() {
   const points = [
-    "Over 5 years of construction experience",
     "Transparent pricing with no hidden costs",
-    "20+ successfully completed residential projects",
     "Premium branded materials (Ultratech, Jindal, etc.)",
   ];
 
   return (
-    <section className="py-10 md:py-10 px-4 md:px-8 bg-background">
+    <section className="studio bg-background">
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-20 items-center">
         {/* Text Content */}
         <div>
@@ -22,12 +20,8 @@ export function HomeAbout() {
             Built with Care. Made for Life.
           </h2>
           <p className="text-muted-foreground text-lg mb-8 leading-relaxed">
-            Caeris Homes is a residential construction company based in Elanji, Ernakulam, Kerala.
-            We specialize in building practical homes designed for everyday living. Our focus is on
-            smart design, clear planning, and reliable execution. We work closely with each client
-            to understand their needs and budget. With a strong local presence and a hands-on
-            approach, we ensure every project is handled with care. Our goal is simple. To deliver
-            homes that are functional, durable, and built with trust.
+            Based in Elanji, Ernakulam, we design and build homes across Kerala. We start with your
+            land, your budget and the routines that shape your day.
           </p>
 
           <div className="space-y-4 mb-10">
