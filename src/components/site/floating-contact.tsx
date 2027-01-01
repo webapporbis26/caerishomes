@@ -4,33 +4,31 @@ import { CONTACT } from "@/lib/site-data";
 
 export function FloatingContact() {
   return (
-    <div className="fixed bottom-6 right-4 md:right-6 z-50 flex flex-col items-end gap-3">
+    <div className="fixed bottom-0 inset-x-0 md:left-auto md:bottom-6 md:right-6 z-50 flex justify-evenly items-center bg-foreground text-background md:bg-transparent pb-[env(safe-area-inset-bottom)]">
       {/* WhatsApp — small round button */}
       <a
         href={CONTACT.whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
-        className="w-12 h-12 bg-[#25D366] hover:bg-[#128C7E] text-white rounded-full flex items-center justify-center shadow-lg transition-transform hover:scale-110 active:scale-95"
+        className="flex-1 md:flex-none gap-2 h-12 md:w-12 md:bg-[#166345] hover:bg-[#128C7E] text-background md:text-white md:rounded-full flex items-center justify-center shadow-lg transition-transform hover:scale-110 active:scale-95"
         aria-label="WhatsApp Us"
       >
-        <FaWhatsapp size={24} />
+        <FaWhatsapp size={21} />
+        <span className="md:hidden text-sm">WhatsApp</span>
       </a>
 
-      {/* Customer Care pill — shows number in visible text */}
       <a
         href={CONTACT.phoneHref}
-        className="flex items-center gap-3 bg-black hover:bg-gray-900 text-white pl-4 pr-5 py-3 rounded-full shadow-[0_8px_30px_rgba(0,0,0,0.25)] transition-all hover:scale-[1.03] active:scale-[0.97] group"
-        aria-label="Call Customer Care"
+        className="md:hidden flex-1 flex gap-2 justify-center items-center text-sm h-12"
       >
-        <span className="w-10 h-10 bg-[#C8A45D] rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-card group-hover:text-[#C8A45D] transition-colors">
-          <Phone className="w-5 h-5" />
-        </span>
-        <span className="flex flex-col leading-tight">
-          <span className="text-[10px] uppercase tracking-widest text-white/60 font-medium">
-            Customer Care
-          </span>
-          <span className="text-sm font-bold tracking-wide">{CONTACT.phoneRaw}</span>
-        </span>
+        <Phone size={16} />
+        Call
+      </a>
+      <a
+        href="/contact"
+        className="md:hidden flex-1 text-center bg-[#e7cd99] text-black text-sm py-4"
+      >
+        Enquire ↗
       </a>
     </div>
   );
