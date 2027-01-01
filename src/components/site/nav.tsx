@@ -13,7 +13,7 @@ const links = [
   { to: "/construction" as const, label: "Services" },
   { to: "/projects" as const, label: "Projects" },
   { to: "/gallery" as const, label: "Gallery" },
-  { to: "/contact" as const, label: "Contact" },
+  { to: "/contact" as const, label: "Get a quote ↗" },
 ];
 
 export function Nav() {
@@ -28,7 +28,7 @@ export function Nav() {
   const isAbout = pathname === "/about";
   const hasDarkHero = isHome || isProjects || isConstruction || isAbout;
 
-  const isTransparent = !isScrolled;
+  const isTransparent = !isScrolled && hasDarkHero && !isMenuOpen;
   const shouldInvertLogo = (isTransparent && hasDarkHero) || theme === "dark";
 
   useEffect(() => {
@@ -59,7 +59,7 @@ export function Nav() {
           className={cn(
             "pointer-events-auto flex items-center transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] w-full",
             isTransparent
-              ? "h-[120px] bg-transparent border-transparent"
+              ? "h-[94px] bg-transparent border-transparent"
               : "max-w-[1200px] bg-background/90 backdrop-blur-md border border-border/20 shadow-lg rounded-full h-[70px] px-6 md:px-8 mt-4",
           )}
         >
@@ -85,7 +85,7 @@ export function Nav() {
             {/* Center/Right: Navigation Desktop */}
             <nav
               className={cn(
-                "hidden md:flex items-center gap-8 text-[14px] font-medium transition-colors duration-300",
+                "hidden lg:flex items-center gap-8 text-[14px] font-medium transition-colors duration-300",
                 isTransparent
                   ? hasDarkHero
                     ? "text-white"
@@ -98,10 +98,12 @@ export function Nav() {
                   <Link
                     to={link.to}
                     className={cn(
-                      "transition-colors py-2 drop-shadow-sm inline-block",
+                      link.to === "/contact"
+                        ? "border border-current px-5 py-3 inline-block"
+                        : "transition-colors py-2 inline-block",
                       isTransparent ? "hover:text-[#C8A45D]" : "hover:text-[#C8A45D]",
                     )}
-                    activeProps={{ className: "text-[#C8A45D] font-bold" }}
+                    activeProps={{ className: "underline underline-offset-8 font-semibold" }}
                   >
                     {link.label}
                   </Link>
@@ -117,13 +119,14 @@ export function Nav() {
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               className={cn(
-                "md:hidden flex items-center justify-center w-10 h-10 transition-colors",
+                "lg:hidden flex items-center justify-center w-10 h-10 transition-colors",
                 isTransparent
                   ? hasDarkHero
                     ? "text-white"
                     : "text-foreground"
                   : "text-foreground",
               )}
+              aria-expanded={isMenuOpen}
               aria-label="Toggle menu"
             >
               {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -134,8 +137,9 @@ export function Nav() {
 
       {/* Mobile Navigation Menu */}
       <div
+        inert={!isMenuOpen}
         className={cn(
-          "fixed inset-0 bg-background z-[80] pt-[100px] px-6 transition-transform duration-300 ease-in-out md:hidden flex flex-col",
+          "fixed inset-0 bg-background z-[80] overflow-y-auto pt-[100px] px-6 transition-transform duration-300 ease-in-out lg:hidden flex flex-col",
           isMenuOpen ? "translate-x-0" : "translate-x-full",
         )}
       >
