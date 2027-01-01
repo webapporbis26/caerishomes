@@ -201,3 +201,30 @@
   display: inline-flex;
   will-change: transform;
 }
+
+:root:not(.dark) {
+  --background: #faf9f6;
+  --foreground: #242421;
+  --surface: #f1ede5;
+}
+.studio {
+  width: min(88%, 1350px);
+  margin-inline: auto;
+  padding-block: clamp(4rem, 8vw, 7.5rem);
+}
+.studio h2 {
+  font: 500 clamp(2.35rem, 4vw, 4rem)/1.12 var(--font-display);
+  letter-spacing: -.035em;
+  margin-top: 1rem;
+}
+.eyebrow {
+  font-size: .7rem;
+  letter-spacing: .18em;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+footer {
+  --background: #1c201d;
+  --foreground: #faf9f6;
+}
+footer img { filter:brightness(0) invert(1); }
