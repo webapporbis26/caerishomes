@@ -35,7 +35,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         </motion.div>
       </AnimatePresence>
       <Footer />
-      <FloatingContact />
+      {pathname !== "/contact" && <FloatingContact />}
     </main>
   );
 }

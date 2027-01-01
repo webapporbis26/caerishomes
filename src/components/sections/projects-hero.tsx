@@ -1,4 +1,4 @@
-import { ArrowRight as ArrowRightIcon, Play, MapPin } from "lucide-react";
+import { ArrowRight as ArrowRightIcon, MapPin } from "lucide-react";
 import heroImg from "@/assets/projects_hero.webp";
 import { STATS } from "@/lib/site-data";
 
@@ -48,24 +48,16 @@ export function ProjectsHero() {
           </h1>
 
           <p className="text-white/70 text-lg md:text-xl font-light leading-relaxed mb-12 max-w-lg">
-            Every project we build is a reflection of trust, creativity, and precision. Explore our
-            latest residential commissions across India and beyond.
+            Explore our residential projects, from contemporary villas to traditional Kerala homes.
           </p>
 
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-8">
-            <button className="inline-flex items-center gap-3 bg-[#B89650] hover:bg-[#a68645] text-white px-8 py-4 font-bold tracking-[0.15em] uppercase text-xs rounded-sm shadow-[0_8px_20px_rgba(184,150,80,0.3)] transition-all hover:-translate-y-1">
+            <a
+              href="#projects"
+              className="inline-flex items-center gap-3 bg-[#B89650] hover:bg-[#a68645] text-black px-8 py-4 font-bold tracking-[0.15em] uppercase text-xs rounded-sm shadow-[0_8px_20px_rgba(184,150,80,0.3)] transition-all hover:-translate-y-1"
+            >
               VIEW ALL PROJECTS <ArrowRightIcon className="w-4 h-4" />
-            </button>
-            <button className="group inline-flex items-center gap-4 text-xs font-medium tracking-wide text-white hover:text-[#C8A45D] transition-colors">
-              <span className="w-12 h-12 rounded-full border border-white/30 flex items-center justify-center text-white group-hover:border-[#C8A45D] transition-all">
-                <Play className="w-4 h-4 ml-1 fill-transparent" strokeWidth={1.5} />
-              </span>
-              <span className="text-left leading-tight">
-                Watch
-                <br />
-                Our Story
-              </span>
-            </button>
+            </a>
           </div>
         </div>
       </div>

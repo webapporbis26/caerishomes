@@ -3,49 +3,65 @@ import p2 from "@/assets/construction.png";
 import p3 from "@/assets/architecture.png";
 import p4 from "@/assets/interior_design.png";
 
+import { useState } from "react";
+import { Link } from "@tanstack/react-router";
+const services = [
+  [
+    "Consultation",
+    p1,
+    "Bring your site details, budget and ideas. Together we’ll outline the first steps.",
+  ],
+  ["Construction", p2, "Follow the build from foundations to handover with a single team on site."],
+  [
+    "Architecture",
+    p3,
+    "Plan rooms around daylight, airflow and the way your family moves through the house.",
+  ],
+  [
+    "Interior design",
+    p4,
+    "Coordinate materials, lighting and storage across the rooms you use every day.",
+  ],
+];
 export function WhatWeDo() {
-  const categories = [
-    { title: "Consultation", img: p1 },
-    { title: "Construction", img: p2 },
-    { title: "Architecture", img: p3 },
-    { title: "Interior Design", img: p4 },
-  ];
-
+  const [active, setActive] = useState(0);
   return (
-    <section className="py-10 bg-background">
-      <div className="max-w-[1400px] mx-auto px-4 md:px-8">
-        <div className="text-center mb-12">
-          <h4 className="text-[#C8A45D] font-bold tracking-widest uppercase mb-3 text-sm">
-            Expertise
-          </h4>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground">
-            Areas of Excellence
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {categories.map((cat, i) => (
-            <div
-              key={i}
-              className="relative aspect-[3/4] rounded-lg overflow-hidden group cursor-pointer shadow-md hover:shadow-xl transition-all duration-300"
-            >
-              <img
-                loading="lazy"
-                decoding="async"
-                src={cat.img}
-                alt={cat.title}
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).src = "/og-image.jpg";
-                }}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-              <div className="absolute bottom-0 left-0 w-full p-6 text-center">
-                <h3 className="text-white text-xl font-bold uppercase tracking-wide">
-                  {cat.title}
-                </h3>
-              </div>
+    <section className="bg-surface">
+      <div className="studio grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <p className="eyebrow">Our services</p>
+          <h2 className="mb-8">From plan to home</h2>
+          {services.map(([title, , copy], i) => (
+            <div key={title} className="border-t border-foreground/20">
+              <button
+                aria-expanded={active === i}
+                onMouseEnter={() => setActive(i)}
+                onClick={() => setActive(i)}
+                className="flex items-center gap-4 py-5 text-xl w-full text-left"
+              >
+                <span className="text-xs">0{i + 1}</span>
+                {title}
+                <span className="ml-auto">{active === i ? "−" : "+"}</span>
+              </button>
+              {active === i && <p className="pb-6 pl-8 leading-relaxed text-sm">{copy}</p>}
             </div>
+          ))}
+          <Link className="inline-block mt-6 underline underline-offset-8" to="/construction">
+            Explore services ↗
+          </Link>
+        </div>
+        <div className="relative aspect-[5/4] md:aspect-[4/5]">
+          {services.map(([title, img], i) => (
+            <img
+              loading="lazy"
+              key={title}
+              alt=""
+              src={img}
+              className={
+                "absolute size-full object-cover motion-safe:transition-opacity duration-500 " +
+                (active === i ? "opacity-100" : "opacity-0")
+              }
+            />
           ))}
         </div>
       </div>
