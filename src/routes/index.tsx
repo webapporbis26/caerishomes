@@ -3,7 +3,6 @@ import { Hero } from "@/components/sections/hero";
 import { ProjectCTA } from "@/components/sections/project-cta";
 import { ProjectsGrid } from "@/components/sections/projects-grid";
 import { Testimonials } from "@/components/sections/testimonials";
-import { WeEnsure } from "@/components/sections/we-ensure";
 import { WhatWeDo } from "@/components/sections/what-we-do";
 import { WhyUs } from "@/components/sections/why-us";
 import { YourStory } from "@/components/sections/your-story";
@@ -39,12 +38,12 @@ function HomePage() {
       <Hero />
       <HomeAbout />
       <Stats />
+      <ProjectsGrid limit={4} showViewAll />
       <WhatWeDo />
-      <ProjectsGrid limit={6} showViewAll />
-      <ProjectCTA />
       <WhyUs />
       <YourStory />
       <Testimonials />
+      <ProjectCTA />
     </SiteLayout>
   );
 }
