@@ -77,6 +77,25 @@ import p7 from "@/assets/hero and complted projects/WhatsApp Image 2026-09-05 at
 import p8 from "@/assets/hero and complted projects/WhatsApp Image 2026-09-05 at 3.38.43 PM.jpeg";
 import p9 from "@/assets/hero and complted projects/WhatsApp Image 2026-09-05 at 3.48.16 PM (1).jpeg";
 import p10 from "@/assets/hero and complted projects/WhatsApp Image 2026-09-05 at 3.48.16 PM.jpeg";
+import c1 from "@/assets/completed/mist-valley-villa.webp";
+import c2 from "@/assets/completed/stonewood-residence.webp";
+import c3 from "@/assets/completed/brick-bloom-residence.webp";
+import c4 from "@/assets/completed/woodline-residence.webp";
+import c5 from "@/assets/completed/gablewood-villa.webp";
+import c6 from "@/assets/completed/terracotta-gable-house.webp";
+import c7 from "@/assets/completed/courtyard-gate-villa.webp";
+import c8 from "@/assets/completed/white-gable-residence.webp";
+import c9 from "@/assets/completed/heritage-gable-home.webp";
+import c10 from "@/assets/completed/laterite-stone-villa.webp";
+import c11 from "@/assets/completed/traditional-kerala-manor.webp";
+import c12 from "@/assets/completed/greenframe-villa.webp";
+import c13 from "@/assets/completed/classic-pillar-residence.webp";
+import c14 from "@/assets/completed/compact-modern-home.webp";
+import c15 from "@/assets/completed/skyline-residence.webp";
+import c16 from "@/assets/completed/glassfront-residence.webp";
+import c17 from "@/assets/completed/balcony-view-residence.webp";
+import c18 from "@/assets/completed/pondside-villa.webp";
+import c19 from "@/assets/completed/woodpanel-residence.webp";
 
 export const projects = [
   {
@@ -191,6 +210,25 @@ export const projects = [
     slug: "spacious-bungalow-1",
     type: "Residence",
   },
+  { img: c1, name: "Mist Valley Villa", location: "Kerala", slug: "mist-valley-villa", type: "Contemporary Villa" },
+  { img: c2, name: "Stonewood Residence", location: "Kerala", slug: "stonewood-residence", type: "Modern House" },
+  { img: c3, name: "Brick & Bloom Residence", location: "Kerala", slug: "brick-bloom-residence", type: "Traditional Residence" },
+  { img: c4, name: "Woodline Residence", location: "Kerala", slug: "woodline-residence", type: "Modern House" },
+  { img: c5, name: "Gablewood Villa", location: "Kerala", slug: "gablewood-villa", type: "Contemporary Villa" },
+  { img: c6, name: "Terracotta Gable House", location: "Kerala", slug: "terracotta-gable-house", type: "Traditional Residence" },
+  { img: c7, name: "Courtyard Gate Villa", location: "Kerala", slug: "courtyard-gate-villa", type: "Residence" },
+  { img: c8, name: "White Gable Residence", location: "Kerala", slug: "white-gable-residence", type: "Modern Villa" },
+  { img: c9, name: "Heritage Gable Home", location: "Kerala", slug: "heritage-gable-home", type: "Traditional Residence" },
+  { img: c10, name: "Laterite Stone Villa", location: "Kerala", slug: "laterite-stone-villa", type: "Premium Residence" },
+  { img: c11, name: "Traditional Kerala Manor", location: "Kerala", slug: "traditional-kerala-manor", type: "Traditional Residence" },
+  { img: c12, name: "Greenframe Villa", location: "Kerala", slug: "greenframe-villa", type: "Residence" },
+  { img: c13, name: "Classic Pillar Residence", location: "Kerala", slug: "classic-pillar-residence", type: "Traditional Residence" },
+  { img: c14, name: "Compact Modern Home", location: "Kerala", slug: "compact-modern-home", type: "Modern House" },
+  { img: c15, name: "Skyline Residence", location: "Kerala", slug: "skyline-residence", type: "Modern Villa" },
+  { img: c16, name: "Glassfront Residence", location: "Kerala", slug: "glassfront-residence", type: "Modern Villa" },
+  { img: c17, name: "Balcony View Residence", location: "Kerala", slug: "balcony-view-residence", type: "Modern Villa" },
+  { img: c18, name: "Pondside Villa", location: "Kerala", slug: "pondside-villa", type: "Premium Residence" },
+  { img: c19, name: "Woodpanel Residence", location: "Kerala", slug: "woodpanel-residence", type: "Modern House" },
 ];
 
 // ── Why Us pillars ───────────────────────────────────────────────
