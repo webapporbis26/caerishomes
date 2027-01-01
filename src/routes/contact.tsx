@@ -24,18 +24,18 @@ function ContactPage() {
 
   return (
     <SiteLayout>
-      <section className="relative min-h-screen w-full overflow-hidden bg-[#f5f0e8]">
+      <section className="relative min-h-screen w-full overflow-hidden bg-surface">
         {/* Background image — fades from right */}
         <div className="absolute inset-y-0 right-0 w-full md:w-[60%] z-0">
-          <div className="absolute inset-y-0 left-0 w-full md:w-2/5 bg-gradient-to-r from-[#f5f0e8] via-[#f5f0e8]/95 to-transparent z-10 hidden md:block" />
+          <div className="absolute inset-y-0 left-0 w-full md:w-2/5 bg-gradient-to-r from-surface via-surface/95 to-transparent z-10 hidden md:block" />
           {/* Mobile backdrop overlay for high text legibility */}
-          <div className="absolute inset-0 bg-[#f5f0e8]/90 md:bg-transparent z-10" />
+          <div className="absolute inset-0 bg-surface/90 md:bg-transparent z-10" />
           <img
             src={heroImg}
             alt="Luxury Home"
             className="w-full h-full object-cover object-center opacity-25 md:opacity-100"
           />
-          <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-[#f5f0e8] to-transparent z-10" />
+          <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-surface to-transparent z-10" />
         </div>
 
         {/* Spaces tagline — far right */}
@@ -57,14 +57,15 @@ function ContactPage() {
               {/* Eyebrow */}
               <div className="flex items-center gap-3 mb-4 sm:mb-6">
                 <div className="w-8 h-[1.5px] bg-[#C8A45D]" />
-                <p className="text-[#C8A45D] text-[11px] font-bold tracking-[0.3em] uppercase">
+                <p className="text-[#866320] dark:text-gold text-[11px] font-bold tracking-[0.3em] uppercase">
                   Get In Touch
                 </p>
               </div>
 
               {/* Heading */}
               <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-[3.2rem] leading-[1.15] text-foreground mb-5 font-medium">
-                Let's Build Something Great <span className="text-[#C8A45D] italic">Together</span>
+                Let's Build Something Great{" "}
+                <span className="text-[#866320] dark:text-gold italic">Together</span>
               </h1>
 
               {/* Description */}
@@ -79,14 +80,14 @@ function ContactPage() {
                 {/* Address */}
                 <div className="flex gap-3.5">
                   <div className="w-9 h-9 rounded-full border border-[#C8A45D]/30 bg-[#C8A45D]/10 flex items-center justify-center shrink-0 mt-0.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#C8A45D]" />
+                    <MapPin className="w-3.5 h-3.5 text-[#866320] dark:text-gold" />
                   </div>
                   <div>
                     <p className="text-[10px] font-bold tracking-[0.25em] uppercase text-foreground/60 mb-1.5">
                       Office Address
                     </p>
                     <p className="text-foreground/90 text-sm leading-relaxed font-normal">
-                      Caeris Homes, Neduvelli H,
+                      Caeris Homes, Neduvelil H,
                       <br />
                       Mutholapuram PO, Elanji,
                       <br />
@@ -98,7 +99,7 @@ function ContactPage() {
                 {/* Phone */}
                 <div className="flex gap-3.5">
                   <div className="w-9 h-9 rounded-full border border-[#C8A45D]/30 bg-[#C8A45D]/10 flex items-center justify-center shrink-0 mt-0.5">
-                    <Phone className="w-3.5 h-3.5 text-[#C8A45D]" />
+                    <Phone className="w-3.5 h-3.5 text-[#866320] dark:text-gold" />
                   </div>
                   <div>
                     <p className="text-[10px] font-bold tracking-[0.25em] uppercase text-foreground/60 mb-1.5">
@@ -106,13 +107,13 @@ function ContactPage() {
                     </p>
                     <a
                       href={CONTACT.phoneHref}
-                      className="block text-foreground/90 text-sm font-medium hover:text-[#C8A45D] transition-colors"
+                      className="block text-foreground/90 text-sm font-medium hover:text-[#866320] dark:text-gold transition-colors"
                     >
                       {CONTACT.phone}
                     </a>
                     <a
                       href={`tel:${CONTACT.phone2?.replace(/\D/g, "")}`}
-                      className="block text-foreground/90 text-sm font-medium hover:text-[#C8A45D] transition-colors"
+                      className="block text-foreground/90 text-sm font-medium hover:text-[#866320] dark:text-gold transition-colors"
                     >
                       {CONTACT.phone2}
                     </a>
@@ -122,7 +123,7 @@ function ContactPage() {
                 {/* Email */}
                 <div className="flex gap-3.5">
                   <div className="w-9 h-9 rounded-full border border-[#C8A45D]/30 bg-[#C8A45D]/10 flex items-center justify-center shrink-0 mt-0.5">
-                    <Mail className="w-3.5 h-3.5 text-[#C8A45D]" />
+                    <Mail className="w-3.5 h-3.5 text-[#866320] dark:text-gold" />
                   </div>
                   <div>
                     <p className="text-[10px] font-bold tracking-[0.25em] uppercase text-foreground/60 mb-1.5">
@@ -130,7 +131,7 @@ function ContactPage() {
                     </p>
                     <a
                       href={`mailto:${CONTACT.email}`}
-                      className="block text-foreground/90 text-sm font-medium hover:text-[#C8A45D] transition-colors break-all"
+                      className="block text-foreground/90 text-sm font-medium hover:text-[#866320] dark:text-gold transition-colors break-all"
                     >
                       {CONTACT.email}
                     </a>
@@ -140,7 +141,7 @@ function ContactPage() {
                 {/* Working Hours */}
                 <div className="flex gap-3.5">
                   <div className="w-9 h-9 rounded-full border border-[#C8A45D]/30 bg-[#C8A45D]/10 flex items-center justify-center shrink-0 mt-0.5">
-                    <Clock className="w-3.5 h-3.5 text-[#C8A45D]" />
+                    <Clock className="w-3.5 h-3.5 text-[#866320] dark:text-gold" />
                   </div>
                   <div>
                     <p className="text-[10px] font-bold tracking-[0.25em] uppercase text-foreground/60 mb-1.5">
@@ -159,7 +160,7 @@ function ContactPage() {
 
             {/* ── Right Column: Form Card ── */}
             <div data-reveal className="w-full lg:w-[420px] xl:w-[460px] shrink-0">
-              <div className="bg-white rounded-2xl shadow-2xl p-6 sm:p-8 md:p-10 border border-[#ede5d8]">
+              <div className="bg-card rounded-2xl shadow-2xl p-6 sm:p-8 md:p-10 border border-[#ede5d8]">
                 <h2 className="font-display text-2xl sm:text-[1.6rem] text-foreground mb-1">
                   Send Us a Message
                 </h2>
@@ -185,47 +186,57 @@ function ContactPage() {
                   }}
                 >
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <input
-                      name="name"
-                      required
-                      placeholder="Full Name *"
-                      className="w-full h-11 px-4 rounded-lg border border-[#e8dfd0] bg-[#faf7f2] text-foreground placeholder:text-foreground/40 text-sm focus:outline-none focus:border-[#C8A45D] transition-colors"
-                    />
-                    <input
-                      name="phone"
-                      type="tel"
-                      placeholder="Phone Number *"
-                      className="w-full h-11 px-4 rounded-lg border border-[#e8dfd0] bg-[#faf7f2] text-foreground placeholder:text-foreground/40 text-sm focus:outline-none focus:border-[#C8A45D] transition-colors"
-                    />
+                    <label className="block text-sm font-medium">
+                      Full Name *
+                      <input
+                        name="name"
+                        required
+                        className="w-full h-11 px-4 rounded-lg border border-[#e8dfd0] mt-2 bg-background text-foreground placeholder:text-foreground/40 text-base focus:ring-2 focus:ring-gold focus:border-[#C8A45D] transition-colors"
+                      />
+                    </label>
+                    <label className="block text-sm font-medium">
+                      Phone number (optional)
+                      <input
+                        name="phone"
+                        type="tel"
+                        className="w-full h-11 px-4 rounded-lg border border-[#e8dfd0] mt-2 bg-background text-foreground placeholder:text-foreground/40 text-base focus:ring-2 focus:ring-gold focus:border-[#C8A45D] transition-colors"
+                      />
+                    </label>
                   </div>
 
-                  <input
-                    name="email"
-                    type="email"
-                    required
-                    placeholder="Email Address *"
-                    className="w-full h-11 px-4 rounded-lg border border-[#e8dfd0] bg-[#faf7f2] text-foreground placeholder:text-foreground/40 text-sm focus:outline-none focus:border-[#C8A45D] transition-colors"
-                  />
+                  <label className="block text-sm font-medium">
+                    Email Address *
+                    <input
+                      name="email"
+                      type="email"
+                      required
+                      className="w-full h-11 px-4 rounded-lg border border-[#e8dfd0] mt-2 bg-background text-foreground placeholder:text-foreground/40 text-base focus:ring-2 focus:ring-gold focus:border-[#C8A45D] transition-colors"
+                    />
+                  </label>
 
-                  <input
-                    name="subject"
-                    placeholder="Subject"
-                    className="w-full h-11 px-4 rounded-lg border border-[#e8dfd0] bg-[#faf7f2] text-foreground placeholder:text-foreground/40 text-sm focus:outline-none focus:border-[#C8A45D] transition-colors"
-                  />
+                  <label className="block text-sm font-medium">
+                    Subject
+                    <input
+                      name="subject"
+                      className="w-full h-11 px-4 rounded-lg border border-[#e8dfd0] mt-2 bg-background text-foreground placeholder:text-foreground/40 text-base focus:ring-2 focus:ring-gold focus:border-[#C8A45D] transition-colors"
+                    />
+                  </label>
 
-                  <textarea
-                    name="message"
-                    required
-                    rows={5}
-                    placeholder="Your Message *"
-                    className="w-full px-4 py-3 rounded-lg border border-[#e8dfd0] bg-[#faf7f2] text-foreground placeholder:text-foreground/40 text-sm focus:outline-none focus:border-[#C8A45D] transition-colors resize-none"
-                  />
+                  <label className="block text-sm font-medium">
+                    Your Message *
+                    <textarea
+                      name="message"
+                      required
+                      rows={5}
+                      className="w-full px-4 py-3 rounded-lg border border-[#e8dfd0] mt-2 bg-background text-foreground placeholder:text-foreground/40 text-base focus:ring-2 focus:ring-gold focus:border-[#C8A45D] transition-colors resize-none"
+                    />
+                  </label>
 
                   <button
                     type="submit"
                     className="w-full py-4 bg-[#B89650] hover:bg-[#a68645] text-white rounded-lg font-bold tracking-[0.15em] uppercase text-sm transition-all hover:-translate-y-0.5 shadow-[0_6px_20px_rgba(184,150,80,0.3)] flex items-center justify-center gap-3"
                   >
-                    SEND MESSAGE <ArrowRight className="w-4 h-4" />
+                    CONTINUE TO WHATSAPP <ArrowRight className="w-4 h-4" />
                   </button>
                 </form>
               </div>
