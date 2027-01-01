@@ -13,57 +13,94 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import Autoplay from "embla-carousel-autoplay";
+import { Link } from "@tanstack/react-router";
+import type { CarouselApi } from "@/components/ui/carousel";
+import { useReducedMotion } from "framer-motion";
 
 export function Hero() {
-  const images = [
-    { desktop: desk1, mobile: mob1, title: "Caeris Homes – Celebrating Excellence in Kerala" },
-    { desktop: desk2, mobile: mob2, title: "Caeris Homes – Building Your Dream Home" },
-    { desktop: desk3, mobile: mob3, title: "Caeris Homes – Generations of Quality Construction" },
-  ];
-
-  const plugin = React.useRef(Autoplay({ delay: 5000, stopOnInteraction: false }));
-
+  const [api, setApi] = React.useState<CarouselApi>();
+  const [slide, setSlide] = React.useState(0);
+  const [paused, setPaused] = React.useState(false);
+  const reduced = useReducedMotion();
+  const player = React.useMemo(
+    () => Autoplay({ delay: 8500, playOnInit: false, stopOnInteraction: true }),
+    [],
+  );
+  React.useEffect(() => {
+    if (!api) return;
+    const update = () => setSlide(api.selectedScrollSnap());
+    api.on("select", update);
+    if (!reduced && !paused) player.play();
+    return () => {
+      api.off("select", update);
+      player.stop();
+    };
+  }, [api, paused, player, reduced]);
   return (
-    <section className="relative w-full bg-black">
+    <section
+      className="relative isolate bg-black text-white"
+      onFocusCapture={(event) => {
+        if (event.target.matches(":focus-visible")) setPaused(true);
+      }}
+    >
       <Carousel
-        plugins={[plugin.current]}
-        className="w-full"
-        opts={{
-          loop: true,
-          align: "start",
+        opts={{ loop: true }}
+        setApi={setApi}
+        plugins={[player]}
+        onPointerDown={(event) => {
+          if (!(event.target as Element).closest("button")) setPaused(true);
         }}
       >
         <CarouselContent className="ml-0">
-          {images.map((img, index) => (
-            <CarouselItem
-              key={index}
-              className="pl-0 basis-full relative h-[100dvh] w-full overflow-hidden"
-            >
-              <div className="absolute inset-0 bg-black/40 z-10"></div>
-
+          {[
+            [desk1, mob1],
+            [desk2, mob2],
+            [desk3, mob3],
+          ].map(([desktop, mobile], i) => (
+            <CarouselItem key={desktop} className="pl-0">
               <picture>
-                <source media="(max-width: 768px)" srcSet={img.mobile} />
-                <source media="(min-width: 769px)" srcSet={img.desktop} />
+                <source media="(max-width:768px)" srcSet={mobile} />
                 <img
-                  src={img.desktop}
-                  alt={`Slide ${index + 1}`}
-                  className="w-full h-full object-cover"
+                  alt=""
+                  fetchPriority={i === 0 ? "high" : "auto"}
+                  src={desktop}
+                  className="h-[max(640px,100svh)] w-full object-cover"
                 />
               </picture>
-
-              <div className="absolute inset-0 z-20 flex flex-col justify-center px-4 sm:px-8 md:px-12 lg:px-24">
-                <div className="max-w-4xl mx-auto md:mx-0">
-                  <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight">
-                    {img.title}
-                  </h1>
-                </div>
-              </div>
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious className="hidden md:flex absolute left-4 lg:left-8 top-1/2 -translate-y-1/2 h-12 w-12 border-0 bg-black/20 hover:bg-white/20 text-white z-30 transition-all backdrop-blur-sm" />
-        <CarouselNext className="hidden md:flex absolute right-4 lg:right-8 top-1/2 -translate-y-1/2 h-12 w-12 border-0 bg-black/20 hover:bg-white/20 text-white z-30 transition-all backdrop-blur-sm" />
+        <div className="absolute inset-0 pointer-events-none bg-[linear-gradient(180deg,#0009,transparent_34%,#000c)]" />
+        <div className="absolute bottom-20 left-[6%] flex gap-3 items-center">
+          <CarouselPrevious className="static translate-y-0 bg-transparent size-11 border-white/50" />
+          <span className="text-xs tracking-widest">0{slide + 1} / 03</span>
+          <CarouselNext className="static translate-y-0 bg-transparent size-11 border-white/50" />
+          {!reduced && (
+            <button className="text-xs p-3" onClick={() => setPaused(!paused)}>
+              {paused ? "Play" : "Pause"}
+            </button>
+          )}
+        </div>
       </Carousel>
+      <div className="absolute bottom-40 left-[6%] right-[6%] pointer-events-none">
+        <p className="eyebrow text-white">Residential construction · Kerala</p>
+        <h1 className="font-display text-[clamp(2.75rem,6vw,6.5rem)] tracking-tight leading-[1.06] my-6">
+          Homes built around
+          <br />
+          <em className="text-[#f2d8a6]">your life.</em>
+        </h1>
+        <div className="flex flex-wrap gap-5 items-center text-sm font-medium">
+          <Link
+            className="pointer-events-auto bg-white text-black px-5 py-4 hover:bg-[#efd8ab]"
+            to="/projects"
+          >
+            Explore projects ↗
+          </Link>
+          <Link className="pointer-events-auto underline underline-offset-8 py-3" to="/contact">
+            Get a quote
+          </Link>
+        </div>
+      </div>
     </section>
   );
 }
