@@ -46,6 +46,7 @@ export function Hero() {
   }, [api, paused, player, reduced]);
   return (
     <section
+      data-first-slide={slide === 0 ? "" : undefined}
       className="relative isolate bg-background text-white [text-shadow:0_1px_3px_#242421]"
       onFocusCapture={(event) => {
         if (event.target.matches(":focus-visible")) setPaused(true);
