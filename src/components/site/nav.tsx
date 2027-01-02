@@ -22,10 +22,11 @@ export function Nav() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = useRouterState({ select: (s) => s.location.pathname });
 
+  const isHome = pathname === "/";
   const isProjects = pathname === "/projects";
   const isConstruction = pathname === "/construction";
   const isAbout = pathname === "/about";
-  const hasDarkHero = isProjects || isConstruction || isAbout;
+  const hasDarkHero = isHome || isProjects || isConstruction || isAbout;
 
   const isTransparent = !isScrolled && hasDarkHero && !isMenuOpen;
   const shouldInvertLogo = (isTransparent && hasDarkHero) || theme === "dark";
