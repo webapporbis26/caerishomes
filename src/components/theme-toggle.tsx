@@ -1,10 +1,14 @@
+import { Button } from "@/components/ui/button";
 import { useTheme } from "@/components/theme-provider";
 
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme();
 
   return (
-    <button
+    <Button
+      variant="plain"
+      size="auto"
+      type="button"
       onClick={() => setTheme(theme === "light" ? "dark" : "light")}
       className="min-w-[44px] min-h-[44px] rounded-full border border-border hover:bg-border/50 transition-colors flex items-center justify-center text-foreground"
       aria-label="Toggle theme"
@@ -46,6 +50,6 @@ export function ThemeToggle() {
           <path d="m19.07 4.93-1.41 1.41" />
         </svg>
       )}
-    </button>
+    </Button>
   );
 }
