@@ -17,34 +17,34 @@ export function Footer() {
   ].filter((s) => s.href);
 
   return (
-    <footer className="bg-background text-foreground relative pt-12 pb-24 md:pb-8 px-4 sm:px-8 md:px-12">
+    <footer className="bg-background text-foreground relative pt-6 md:pt-12 pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-8 px-4 sm:px-8 md:px-12">
       <div className="max-w-[90rem] mx-auto">
         {/* Main Footer Content */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-4 md:gap-8 mb-6 md:mb-8">
-          <div className="flex flex-col text-left">
+        <div className="grid grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] md:grid-cols-3 gap-x-3 gap-y-5 sm:gap-4 md:gap-8 mb-6 md:mb-8">
+          <div className="flex min-w-0 flex-col text-left [overflow-wrap:anywhere]">
             <h3 className="text-xs md:text-sm font-bold tracking-widest uppercase mb-2 md:mb-4 text-foreground/90">
               Address
             </h3>
-            <p className="text-sm md:text-sm leading-relaxed md:leading-loose text-foreground/70 font-medium whitespace-pre-line max-w-[200px]">
+            <p className="text-xs min-[375px]:text-[13px] md:text-sm leading-relaxed md:leading-loose text-foreground/70 font-medium whitespace-pre-line max-w-[200px]">
               {CONTACT?.address?.split(", ").join("\n")}
             </p>
           </div>
 
           {/* Center: Logo & Tagline + Social */}
-          <div className="flex flex-col items-start md:items-center md:text-center order-first md:order-none">
+          <div className="col-span-2 md:col-span-1 flex items-center justify-between sm:flex-col md:justify-start text-center order-first md:order-none max-md:border-b max-md:border-foreground/15 max-md:pb-4">
             <img
               src={logoImg}
               alt="Caeris Homes Logo"
-              className="h-12 sm:h-16 md:h-20 w-auto object-contain mb-2 md:mb-4 filter dark:invert"
+              className="h-16 sm:h-16 md:h-20 w-auto object-contain sm:mb-2 md:mb-4 filter dark:invert"
             />
-            <div className="text-sm md:text-sm text-foreground/80 font-medium mb-2 md:mb-4 max-w-sm hidden sm:block">
+            <div className="text-xs min-[375px]:text-[13px] md:text-sm text-foreground/80 font-medium mb-2 md:mb-4 max-w-sm hidden sm:block">
               <span className="block font-bold text-[#C8A45D] mb-1">Care in Every Detail</span>
               Quality construction is our principle, our promise, and our priority.
             </div>
 
             {/* Social Icons */}
             {socialLinks.length > 0 && (
-              <div className="flex items-center gap-3 mt-2">
+              <div className="flex items-center gap-2 sm:gap-3 sm:mt-2">
                 {socialLinks.map((s) => {
                   const Icon = s.icon;
                   return (
@@ -65,38 +65,38 @@ export function Footer() {
           </div>
 
           {/* Right: Contact */}
-          <div className="flex flex-col items-start md:items-end md:text-right">
+          <div className="flex min-w-0 flex-col items-end text-right">
             <h3 className="text-xs md:text-sm font-bold tracking-widest uppercase mb-2 md:mb-4 text-foreground/90">
               Contact
             </h3>
-            <div className="space-y-2 md:space-y-3 flex flex-col items-start md:items-end">
+            <div className="space-y-2 md:space-y-3 flex max-w-full flex-col items-end [overflow-wrap:anywhere]">
               <a
                 href={CONTACT?.phoneHref}
-                className="flex items-center gap-1 md:gap-3 text-sm md:text-sm text-foreground/70 hover:text-[#C8A45D] transition-colors font-medium"
+                className="flex items-center gap-1 md:gap-3 text-xs min-[375px]:text-[13px] md:text-sm text-foreground/70 hover:text-[#C8A45D] transition-colors font-medium"
               >
                 <Phone className="w-3 h-3 md:w-4 md:h-4 hidden sm:block" />
                 <span>{CONTACT?.phone}</span>
               </a>
               <a
                 href={`tel:${CONTACT?.phone2?.replace(/\D/g, "")}`}
-                className="flex items-center gap-1 md:gap-3 text-sm md:text-sm text-foreground/70 hover:text-[#C8A45D] transition-colors font-medium"
+                className="flex items-center gap-1 md:gap-3 text-xs min-[375px]:text-[13px] md:text-sm text-foreground/70 hover:text-[#C8A45D] transition-colors font-medium"
               >
                 <Phone className="w-3 h-3 md:w-4 md:h-4 hidden sm:block" />
                 <span>{CONTACT?.phone2}</span>
               </a>
               <a
                 href={`mailto:${CONTACT?.email}`}
-                className="flex items-center gap-1 md:gap-3 text-sm md:text-sm text-foreground/70 hover:text-[#C8A45D] transition-colors font-medium mt-1 md:mt-2"
+                className="flex items-center gap-1 md:gap-3 text-xs min-[375px]:text-[13px] md:text-sm text-foreground/70 hover:text-[#C8A45D] transition-colors font-medium mt-1 md:mt-2"
               >
                 <Mail className="w-3 h-3 md:w-4 md:h-4 hidden sm:block" />
-                <span className="break-all">{CONTACT?.email}</span>
+                <span className="min-w-0">{CONTACT?.email}</span>
               </a>
             </div>
           </div>
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-t border-[#C8A45D]/30 pt-6 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="border-t border-[#C8A45D]/30 pt-3 md:pt-6 grid grid-cols-[1fr_auto] items-center gap-x-2 md:flex md:justify-between md:gap-6">
           <p className="text-sm text-foreground/60 font-medium">© Caeris Homes 2026</p>
 
           <button
@@ -107,7 +107,9 @@ export function Footer() {
             <ArrowUp className="w-5 h-5" />
           </button>
 
-          <p className="text-sm text-foreground/60 font-medium">Designed and Developed by Webapp Orbis</p>
+          <p className="col-span-2 text-xs md:text-sm text-foreground/60 font-medium">
+            Designed and Developed by Webapp Orbis
+          </p>
         </div>
       </div>
     </footer>
