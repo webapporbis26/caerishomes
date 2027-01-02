@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useEffect, useRef, useState } from "react";
 import client1 from "@/assets/client-1.webp";
 import client2 from "@/assets/client-2.webp";
@@ -87,7 +88,10 @@ export function VideoTestimonials() {
         </div>
         <div className="grid md:grid-cols-3 gap-6">
           {items.map((it, i) => (
-            <button
+            <Button
+              variant="plain"
+              size="auto"
+              type="button"
               key={it.name}
               onClick={() => open(i)}
               data-reveal
@@ -117,7 +121,7 @@ export function VideoTestimonials() {
                 </div>
               </div>
               <div className="absolute inset-0 border border-transparent group-hover:border-[#C8A45D]/50 transition-colors" />
-            </button>
+            </Button>
           ))}
         </div>
       </div>
@@ -144,7 +148,10 @@ export function VideoTestimonials() {
               onLoadedMetadata={handleOpen}
               className="w-full h-full object-cover bg-background"
             />
-            <button
+            <Button
+              variant="plain"
+              size="auto"
+              type="button"
               onClick={close}
               aria-label="Close video"
               className="absolute -top-14 right-0 md:-right-2 text-foreground/80 hover:text-[#C8A45D] text-meta flex items-center gap-3"
@@ -153,7 +160,7 @@ export function VideoTestimonials() {
                 ✕
               </span>
               Close
-            </button>
+            </Button>
             <div className="absolute -bottom-14 left-0 right-0 flex justify-between text-meta text-foreground/70">
               <span>
                 {items[active].name} · {items[active].role}
