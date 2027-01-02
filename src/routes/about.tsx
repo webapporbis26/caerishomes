@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/site-layout";
 import { AboutHero } from "@/components/sections/about-hero";
@@ -207,18 +208,22 @@ function AboutPage() {
             {splitChars("Ready to build your home?")}
           </h2>
           <div data-reveal className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Link
-              to="/contact"
-              className="bg-[#C8A45D] hover:bg-white hover:text-black text-white px-8 py-5 text-base rounded-none shadow-2xl transition-all duration-500 hover:scale-105 uppercase tracking-widest font-bold"
-            >
-              Talk to Us Today
-            </Link>
-            <a
-              href={CONTACT.phoneHref}
-              className="border border-white/30 hover:border-white text-white px-8 py-5 text-base rounded-none transition-all duration-500 hover:scale-105 uppercase tracking-widest font-bold"
-            >
-              Call {CONTACT.phoneRaw}
-            </a>
+            <Button asChild variant="plain" size="auto">
+              <Link
+                to="/contact"
+                className="bg-[#C8A45D] hover:bg-white hover:text-black text-white px-8 py-5 text-base rounded-none shadow-2xl transition-all duration-500 hover:scale-105 uppercase tracking-widest font-bold"
+              >
+                Talk to Us Today
+              </Link>
+            </Button>
+            <Button asChild variant="plain" size="auto">
+              <a
+                href={CONTACT.phoneHref}
+                className="border border-white/30 hover:border-white text-white px-8 py-5 text-base rounded-none transition-all duration-500 hover:scale-105 uppercase tracking-widest font-bold"
+              >
+                Call {CONTACT.phoneRaw}
+              </a>
+            </Button>
           </div>
         </div>
       </section>
