@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import logo from "@/assets/logo-caeris.webp";
 import { cn } from "@/lib/utils";
 
 export function Loader() {
@@ -64,13 +65,23 @@ export function Loader() {
       <div
         className={cn(
           "transition-all duration-500 ease-out flex flex-col items-center w-full px-4",
-          stage === "fadeLogo" ? "opacity-0 scale-95 blur-sm" : "opacity-100 scale-100 blur-0",
+          stage !== "initial" ? "opacity-0 scale-95 blur-sm" : "opacity-100 scale-100 blur-0",
         )}
       >
+        {/* Show the monogram above the animated wordmark without repeating the logo text. */}
+        <div className="relative mb-5 size-24 overflow-hidden sm:size-28">
+          <img
+            src={logo}
+            alt=""
+            fetchPriority="high"
+            className="absolute -top-[45%] left-1/2 w-[275%] max-w-none -translate-x-1/2 dark:brightness-0 dark:invert"
+          />
+        </div>
         <div className="relative text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-widest uppercase text-muted-foreground/30 font-heading whitespace-nowrap">
           CAERIS HOMES
           {/* Red Filled Text */}
           <div
+            aria-hidden="true"
             className="absolute left-0 top-0 overflow-hidden text-red-600 whitespace-nowrap transition-all duration-200 ease-out"
             style={{ width: `${progress}%` }}
           >
