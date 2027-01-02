@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { gsap } from "@/lib/gsap";
@@ -107,12 +108,15 @@ export function FullScreenMenu({ isOpen, onClose }: { isOpen: boolean; onClose: 
       </div>
 
       {/* Close Button */}
-      <button
+      <Button
+        variant="plain"
+        size="auto"
+        type="button"
         onClick={onClose}
         className="absolute top-4 right-4 sm:top-8 sm:right-8 z-[110] min-w-[44px] min-h-[44px] flex items-center justify-center p-4 text-foreground/80 hover:text-foreground transition-colors cursor-pointer"
       >
         <X size={32} strokeWidth={1.5} />
-      </button>
+      </Button>
 
       {/* Left Column: Links */}
       <div className="w-full md:w-1/2 h-full overflow-y-auto">
