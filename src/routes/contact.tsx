@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/site-layout";
 import { useRevealAnimations } from "@/hooks/use-reveal-animations";
@@ -232,12 +233,14 @@ function ContactPage() {
                     />
                   </label>
 
-                  <button
+                  <Button
+                    variant="plain"
+                    size="auto"
                     type="submit"
                     className="w-full py-4 bg-[#B89650] hover:bg-[#a68645] text-white rounded-lg font-bold tracking-[0.15em] uppercase text-sm transition-all hover:-translate-y-0.5 shadow-[0_6px_20px_rgba(184,150,80,0.3)] flex items-center justify-center gap-3"
                   >
                     CONTINUE TO WHATSAPP <ArrowRight className="w-4 h-4" />
-                  </button>
+                  </Button>
                 </form>
               </div>
             </div>
