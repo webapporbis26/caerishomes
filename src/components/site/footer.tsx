@@ -108,7 +108,15 @@ export function Footer() {
           </button>
 
           <p className="col-span-2 text-xs md:text-sm text-foreground/60 font-medium">
-            Designed and Developed by Webapp Orbis
+            Designed and Developed by{" "}
+            <a
+              href="https://webapporbis.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#C8A45D] underline-offset-4 hover:underline focus-visible:underline"
+            >
+              Webapp Orbis
+            </a>
           </p>
         </div>
       </div>
