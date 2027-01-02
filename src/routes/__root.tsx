@@ -88,6 +88,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:image", content: "https://caerishomes.com/og-image.jpg" },
     ],
     links: [
+      {
+        rel: "icon",
+        type: "image/png",
+        sizes: "32x32",
+        href: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADE0lEQVR4nM2XP0wTURzHf+fAoGCIRoMYwxnBEIihJAILJqCDKIlOdRFiWybpYBfrorEkLIYBHcRJioku1kUTFZdKIg5ajTWGRqWG0wQlGImx1USW+v1deS13vbtXtTR8krv+3vWX3/u+937vn0KrUPeop0ghD2UyLhSr8ZQWRYlThi5rH7QbKOkoeEh1qdWUpscrFa89LKSSurW49l35m8p3bq+i7rZdVLWxgmphp34u4/lNb7UleplYoB8oFw1EaEmtVVHr1QAqH8UnW/p6m+h4VwM1qltQsoYrj8Y+0a37CQj6hi9FsEHxKhj3OaKMSha0Ne+goKfdsWIruEcGQg91UY6gFyCgLgOzgKCng/rR8n9lfjFNgZEoxDj3hqWAwROtdNrtglUId/OLmQUEXqKqTRV677Q119D+phr8a4R7gEXEZr6gZE2BAB7rYX8nLCM3HyTo2u1XelArNkPMleAhg5C7U0k6f/UJLHsMAhrVrXQ91KMHE7xDS8+gFfOLKZTknPN2UN/RJlQ8DQGz+OKMQcCw/wB6oB5WFq7cFyoimUzwdC1WcE4At/rpxElYWVK/lsl3cRJj7ZxE/0tOgDnxZOM39z6Bd57de61njMwvJyA8dMSQQL7QpGP2ygILZH45AW8iXrzz7HOH8bZHFlgg81ufAj5/TdPhwQgse2SBBTI/SwFM2Xvg0ZibardVwsriPnvPcQqaAxeLrQDzIiRbyUouoL+3GTtgO6wsMWw4vAraUXIBvHxGRo7ppx2BUy+UXABjXg15DxjAgmSVC2YB5sACmZ9BAGNORhZxYWyaos8/opRHFlgg8ysQwMewcWzJZjgneDh4j2BkgQUyvwIBzMH2OsyKTkM+CEReyAILZH6WAhg+nIwP9RSI6PHf0fd6WWCBzM9WAMMzg5NSrA+rl2hZYIHMj+8FcdwLWsgBPqz0YZ3gQ+il8DN8kQcWOPopymsWEICAURTLD19M8EMQEYeIFpjlA63XkporKyB7P5wqmwhUjstpl345RTGH2qB6cH0OrJkQrljB9XxWm6AV/gBcYY93vk/cuAAAAABJRU5ErkJggg==",
+      },
+      {
+        rel: "icon",
+        type: "image/svg+xml",
+        sizes: "any",
+        href: "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20width%3D%2232%22%20height%3D%2232%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%2320231f%22%2F%3E%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23f3ce80%22%20stroke-width%3D%224%22%20d%3D%22M23%208A11%2011%200%201%200%2012%2026%22%2F%3E%3Cpath%20fill%3D%22%23fffdf5%22%20d%3D%22M14%2011h4v6h6v-6h4v17h-4v-7h-6v7h-4z%22%2F%3E%3C%2Fsvg%3E",
+      },
       { rel: "canonical", href: "https://caerishomes.com" },
       { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
