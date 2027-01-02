@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useState, useEffect, useCallback } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/site-layout";
@@ -124,13 +125,16 @@ function GalleryPage() {
             <div className="text-xs sm:text-sm font-semibold tracking-widest uppercase text-[#C8A45D]">
               {selectedIndex + 1} / {projects.length}
             </div>
-            <button
+            <Button
+              variant="plain"
+              size="auto"
+              type="button"
               onClick={() => setSelectedIndex(null)}
               className="p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors flex items-center justify-center"
               aria-label="Close modal"
             >
               <X className="w-6 h-6" />
-            </button>
+            </Button>
           </div>
 
           {/* Main Image Container */}
@@ -145,7 +149,10 @@ function GalleryPage() {
             />
 
             {/* Previous Button */}
-            <button
+            <Button
+              variant="plain"
+              size="auto"
+              type="button"
               onClick={(e) => {
                 e.stopPropagation();
                 handlePrev();
@@ -154,10 +161,13 @@ function GalleryPage() {
               aria-label="Previous image"
             >
               <ChevronLeft className="w-6 h-6" />
-            </button>
+            </Button>
 
             {/* Next Button */}
-            <button
+            <Button
+              variant="plain"
+              size="auto"
+              type="button"
               onClick={(e) => {
                 e.stopPropagation();
                 handleNext();
@@ -166,7 +176,7 @@ function GalleryPage() {
               aria-label="Next image"
             >
               <ChevronRight className="w-6 h-6" />
-            </button>
+            </Button>
           </div>
 
           {/* Footer Info */}
