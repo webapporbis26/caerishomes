@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import p1 from "@/assets/consultation.png";
 import p2 from "@/assets/construction.png";
 import p3 from "@/assets/architecture.png";
@@ -33,7 +34,10 @@ export function WhatWeDo() {
           <h2 className="mb-8">From plan to home</h2>
           {services.map(([title, , copy], i) => (
             <div key={title} className="border-t border-foreground/20">
-              <button
+              <Button
+                variant="plain"
+                size="auto"
+                type="button"
                 aria-expanded={active === i}
                 onMouseEnter={() => setActive(i)}
                 onClick={() => setActive(i)}
@@ -42,13 +46,15 @@ export function WhatWeDo() {
                 <span className="text-xs">0{i + 1}</span>
                 {title}
                 <span className="ml-auto">{active === i ? "−" : "+"}</span>
-              </button>
+              </Button>
               {active === i && <p className="pb-6 pl-8 leading-relaxed text-sm">{copy}</p>}
             </div>
           ))}
-          <Link className="inline-block mt-6 underline underline-offset-8" to="/construction">
-            Explore services ↗
-          </Link>
+          <Button asChild variant="plain" size="auto">
+            <Link className="inline-block mt-6 underline underline-offset-8" to="/construction">
+              Explore services ↗
+            </Link>
+          </Button>
         </div>
         <div className="relative aspect-[5/4] md:aspect-[4/5]">
           {services.map(([title, img], i) => (
