@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { projects } from "@/lib/site-data";
 import { SiteLayout } from "@/components/site/site-layout";
@@ -32,9 +33,11 @@ function Project() {
             loading={i ? "lazy" : "eager"}
           />
         ))}
-        <Link className="inline-block bg-foreground text-background p-5" to="/contact">
-          Discuss your home ↗
-        </Link>
+        <Button asChild variant="plain" size="auto">
+          <Link className="inline-block bg-foreground text-background p-5" to="/contact">
+            Discuss your home ↗
+          </Link>
+        </Button>
       </article>
     </SiteLayout>
   );
