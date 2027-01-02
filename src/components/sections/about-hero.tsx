@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { ArrowRight as ArrowRightIcon, Play } from "lucide-react";
 import heroImg from "@/assets/hero.webp";
 import { Link } from "@tanstack/react-router";
@@ -48,12 +49,11 @@ export function AboutHero() {
           </h1>
 
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-8 mt-12">
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-3 bg-[#B89650] hover:bg-[#a68645] text-white px-8 py-4 font-bold tracking-[0.15em] uppercase text-xs rounded-sm shadow-[0_8px_20px_rgba(184,150,80,0.3)] transition-all hover:-translate-y-1"
-            >
-              GET IN TOUCH <ArrowRightIcon className="w-4 h-4" />
-            </Link>
+            <Button asChild variant="gold" size="auto">
+              <Link to="/contact">
+                GET IN TOUCH <ArrowRightIcon className="w-4 h-4" />
+              </Link>
+            </Button>
           </div>
         </div>
       </div>
