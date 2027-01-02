@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { Phone, ArrowRight } from "lucide-react";
 import bgImg from "@/assets/projects_hero.webp";
 import { Link } from "@tanstack/react-router";
@@ -27,12 +28,11 @@ export function ProjectsCTABanner() {
             </h2>
           </div>
 
-          <Link
-            to="/contact"
-            className="inline-flex items-center gap-3 bg-[#B89650] hover:bg-[#a68645] text-white px-8 py-5 font-bold tracking-widest uppercase text-xs rounded-sm shadow-[0_8px_20px_rgba(184,150,80,0.3)] transition-all hover:-translate-y-1"
-          >
-            TALK TO US TODAY <ArrowRight className="w-4 h-4" />
-          </Link>
+          <Button asChild variant="gold" size="auto" className="py-5 tracking-widest">
+            <Link to="/contact">
+              TALK TO US TODAY <ArrowRight className="w-4 h-4" />
+            </Link>
+          </Button>
         </div>
       </div>
     </section>
