@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { ArrowRight as ArrowRightIcon, MapPin } from "lucide-react";
 import heroImg from "@/assets/projects_hero.webp";
 import { STATS } from "@/lib/site-data";
@@ -52,12 +53,11 @@ export function ProjectsHero() {
           </p>
 
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-8">
-            <a
-              href="#projects"
-              className="inline-flex items-center gap-3 bg-[#B89650] hover:bg-[#a68645] text-black px-8 py-4 font-bold tracking-[0.15em] uppercase text-xs rounded-sm shadow-[0_8px_20px_rgba(184,150,80,0.3)] transition-all hover:-translate-y-1"
-            >
-              VIEW ALL PROJECTS <ArrowRightIcon className="w-4 h-4" />
-            </a>
+            <Button asChild variant="gold" size="auto" className="text-black">
+              <a href="#projects">
+                VIEW ALL PROJECTS <ArrowRightIcon className="w-4 h-4" />
+              </a>
+            </Button>
           </div>
         </div>
       </div>
