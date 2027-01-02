@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
 import { CheckCircle2 } from "lucide-react";
 import aboutImg from "@/assets/about-villa.webp";
@@ -34,12 +35,14 @@ export function HomeAbout() {
             ))}
           </div>
 
-          <Link
-            to="/about"
-            className="inline-block bg-foreground text-background hover:bg-[#C8A45D] px-8 py-4 rounded font-bold transition-colors"
-          >
-            Discover More About Us
-          </Link>
+          <Button asChild variant="plain" size="auto">
+            <Link
+              to="/about"
+              className="inline-block bg-foreground text-background hover:bg-[#C8A45D] px-8 py-4 rounded font-bold transition-colors"
+            >
+              Discover More About Us
+            </Link>
+          </Button>
         </div>
 
         {/* Image Content */}
