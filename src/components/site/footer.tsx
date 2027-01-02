@@ -107,7 +107,7 @@ export function Footer() {
             <ArrowUp className="w-5 h-5" />
           </button>
 
-          <p className="text-sm text-foreground/60 font-medium">Designed and Developed by ENEM</p>
+          <p className="text-sm text-foreground/60 font-medium">Designed and Developed by Webapp Orbis</p>
         </div>
       </div>
     </footer>
