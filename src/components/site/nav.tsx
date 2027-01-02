@@ -29,6 +29,10 @@ export function Nav() {
   const hasDarkHero = isHome || isProjects || isConstruction || isAbout;
 
   const isTransparent = !isScrolled && hasDarkHero && !isMenuOpen;
+  const firstSlideMenu =
+    isHome && isTransparent && theme === "light"
+      ? "[main:has([data-first-slide])_&]:text-black"
+      : "";
   const shouldInvertLogo = (isTransparent && hasDarkHero) || theme === "dark";
 
   useEffect(() => {
@@ -91,6 +95,7 @@ export function Nav() {
                     ? "text-white"
                     : "text-foreground"
                   : "text-foreground/80",
+                firstSlideMenu,
               )}
             >
               {links.map((link) => (
@@ -125,6 +130,7 @@ export function Nav() {
                     ? "text-white"
                     : "text-foreground"
                   : "text-foreground",
+                firstSlideMenu,
               )}
               aria-expanded={isMenuOpen}
               aria-label="Toggle menu"
