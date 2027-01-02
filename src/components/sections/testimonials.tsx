@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { testimonials } from "@/lib/site-data";
 export function Testimonials() {
@@ -15,21 +16,27 @@ export function Testimonials() {
         </p>
       </div>
       <div className="flex gap-6 justify-center items-center mt-8">
-        <button
+        <Button
+          variant="plain"
+          size="auto"
+          type="button"
           className="size-12 border rounded-full"
           aria-label="Previous review"
           onClick={() => setIndex((index + testimonials.length - 1) % testimonials.length)}
         >
           ←
-        </button>
+        </Button>
         {index + 1} / {testimonials.length}
-        <button
+        <Button
+          variant="plain"
+          size="auto"
+          type="button"
           className="size-12 border rounded-full"
           aria-label="Next review"
           onClick={() => setIndex((index + 1) % testimonials.length)}
         >
           →
-        </button>
+        </Button>
       </div>
     </section>
   );
