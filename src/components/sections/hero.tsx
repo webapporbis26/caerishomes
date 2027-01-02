@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import * as React from "react";
 import residence from "@/assets/hero-residence.svg";
 import desk1 from "@/assets/desk/hero 1 desk.webp";
@@ -86,9 +87,15 @@ export function Hero() {
           </span>
           <CarouselNext className="static translate-y-0 bg-transparent size-11 border-white/50" />
           {!reduced && (
-            <button className="text-xs p-3" onClick={() => setPaused(!paused)}>
+            <Button
+              variant="plain"
+              size="auto"
+              type="button"
+              className="text-xs p-3"
+              onClick={() => setPaused(!paused)}
+            >
               {paused ? "Play" : "Pause"}
-            </button>
+            </Button>
           )}
         </div>
       </Carousel>
@@ -100,15 +107,19 @@ export function Hero() {
           <em className="text-[#f2d8a6]">your life.</em>
         </h1>
         <div className="flex flex-wrap gap-5 items-center text-sm font-medium">
-          <Link
-            className="pointer-events-auto [text-shadow:none] bg-white text-black px-5 py-4 hover:bg-[#efd8ab]"
-            to="/projects"
-          >
-            Explore projects ↗
-          </Link>
-          <Link className="pointer-events-auto underline underline-offset-8 py-3" to="/contact">
-            Get a quote
-          </Link>
+          <Button asChild variant="plain" size="auto">
+            <Link
+              className="pointer-events-auto [text-shadow:none] bg-white text-black px-5 py-4 hover:bg-[#efd8ab]"
+              to="/projects"
+            >
+              Explore projects ↗
+            </Link>
+          </Button>
+          <Button asChild variant="plain" size="auto">
+            <Link className="pointer-events-auto underline underline-offset-8 py-3" to="/contact">
+              Get a quote
+            </Link>
+          </Button>
         </div>
       </div>
     </section>

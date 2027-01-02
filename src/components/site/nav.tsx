@@ -1,3 +1,4 @@
+import { Button, buttonVariants } from "@/components/ui/button";
 import { useState, useEffect } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
@@ -104,7 +105,11 @@ export function Nav() {
                     to={link.to}
                     className={cn(
                       link.to === "/contact"
-                        ? "border border-current px-5 py-3 inline-block"
+                        ? buttonVariants({
+                            variant: "plain",
+                            size: "auto",
+                            className: "border border-current px-5 py-3 inline-block",
+                          })
                         : "transition-colors py-2 inline-block",
                       isTransparent ? "hover:text-[#C8A45D]" : "hover:text-[#C8A45D]",
                     )}
@@ -121,7 +126,10 @@ export function Nav() {
             </nav>
 
             {/* Mobile Menu Button */}
-            <button
+            <Button
+              variant="plain"
+              size="auto"
+              type="button"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               className={cn(
                 "lg:hidden flex items-center justify-center w-10 h-10 transition-colors",
@@ -136,7 +144,7 @@ export function Nav() {
               aria-label="Toggle menu"
             >
               {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
+            </Button>
           </div>
         </div>
       </header>

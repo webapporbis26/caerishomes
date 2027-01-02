@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
 import { Magnetic } from "@/components/site/magnetic";
 import {
@@ -71,21 +72,22 @@ export function FinalCTA() {
 
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-8">
               <Magnetic>
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center gap-3 bg-[#B89650] hover:bg-[#a68645] text-white px-8 py-4 font-bold tracking-wide uppercase text-sm rounded-sm shadow-[0_8px_20px_rgba(184,150,80,0.3)] transition-all hover:-translate-y-1"
-                >
-                  <Calendar className="w-5 h-5" />
-                  SCHEDULE CONSULTATION
-                </Link>
+                <Button asChild variant="gold" size="auto" className="text-sm tracking-wide">
+                  <Link to="/contact">
+                    <Calendar className="w-5 h-5" />
+                    SCHEDULE CONSULTATION
+                  </Link>
+                </Button>
               </Magnetic>
-              <Link
-                to="/process"
-                className="group inline-flex items-center gap-2 text-sm font-bold tracking-widest uppercase text-foreground border-b border-[#C8A45D] pb-1 hover:text-[#C8A45D] transition-colors"
-              >
-                LEARN MORE
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1 text-foreground group-hover:text-[#C8A45D]" />
-              </Link>
+              <Button asChild variant="plain" size="auto">
+                <Link
+                  to="/process"
+                  className="group inline-flex items-center gap-2 text-sm font-bold tracking-widest uppercase text-foreground border-b border-[#C8A45D] pb-1 hover:text-[#C8A45D] transition-colors"
+                >
+                  LEARN MORE
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1 text-foreground group-hover:text-[#C8A45D]" />
+                </Link>
+              </Button>
             </div>
           </div>
         </div>

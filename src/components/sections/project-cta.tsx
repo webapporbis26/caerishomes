@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
 import { Magnetic } from "@/components/site/magnetic";
 import { splitChars } from "@/lib/split-chars";
@@ -13,12 +14,14 @@ export function ProjectCTA() {
           </h2>
         </div>
         <Magnetic>
-          <Link
-            to="/contact"
-            className="inline-block bg-background text-foreground px-10 py-5 text-meta hover:bg-background transition-colors w-fit"
-          >
-            Talk to us today →
-          </Link>
+          <Button asChild variant="plain" size="auto">
+            <Link
+              to="/contact"
+              className="inline-block bg-background text-foreground px-10 py-5 text-meta hover:bg-background transition-colors w-fit"
+            >
+              Talk to us today →
+            </Link>
+          </Button>
         </Magnetic>
       </div>
     </section>

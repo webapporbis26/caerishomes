@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
 import { projects } from "@/lib/site-data";
 const homes = projects.filter(
@@ -19,9 +20,11 @@ export function ProjectsGrid({
           <h2>{limit ? "Selected homes" : "Our homes"}</h2>
         </div>
         {showViewAll && (
-          <Link className="underline underline-offset-8" to="/projects">
-            All projects ↗
-          </Link>
+          <Button asChild variant="plain" size="auto">
+            <Link className="underline underline-offset-8" to="/projects">
+              All projects ↗
+            </Link>
+          </Button>
         )}
       </div>
       <div className="grid md:grid-cols-2 gap-x-10 gap-y-12">
