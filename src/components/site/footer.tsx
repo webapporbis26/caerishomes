@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { CONTACT, SOCIAL } from "@/lib/site-data";
 import logoImg from "@/assets/logo-caeris.webp";
 import { Phone, Mail, ArrowUp } from "lucide-react";
@@ -48,16 +49,17 @@ export function Footer() {
                 {socialLinks.map((s) => {
                   const Icon = s.icon;
                   return (
-                    <a
-                      key={s.label}
-                      href={s.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-8 h-8 md:w-9 md:h-9 rounded-full border border-foreground/15 flex items-center justify-center text-foreground/60 hover:text-[#C8A45D] hover:border-[#C8A45D] transition-colors"
-                      aria-label={s.label}
-                    >
-                      <Icon size={14} />
-                    </a>
+                    <Button key={s.label} asChild variant="plain" size="auto">
+                      <a
+                        href={s.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-8 h-8 md:w-9 md:h-9 rounded-full border border-foreground/15 flex items-center justify-center text-foreground/60 hover:text-[#C8A45D] hover:border-[#C8A45D] transition-colors"
+                        aria-label={s.label}
+                      >
+                        <Icon size={14} />
+                      </a>
+                    </Button>
                   );
                 })}
               </div>
@@ -99,13 +101,16 @@ export function Footer() {
         <div className="border-t border-[#C8A45D]/30 pt-3 md:pt-6 grid grid-cols-[1fr_auto] items-center gap-x-2 md:flex md:justify-between md:gap-6">
           <p className="text-sm text-foreground/60 font-medium">© Caeris Homes 2026</p>
 
-          <button
+          <Button
+            variant="plain"
+            size="auto"
+            type="button"
             onClick={scrollToTop}
             className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-foreground/5 transition-colors text-foreground/80 hover:text-[#C8A45D]"
             aria-label="Scroll to top"
           >
             <ArrowUp className="w-5 h-5" />
-          </button>
+          </Button>
 
           <p className="col-span-2 text-xs md:text-sm text-foreground/60 font-medium">
             Designed and Developed by{" "}
